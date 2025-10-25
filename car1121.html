@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lonavala Car Rentals</title>
+  <!-- Tailwind Play CDN for quick static site (no build required) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* small extra styles */
+    .sticky-top{position:sticky;top:0;z-index:50}
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-blue-50 via-white to-gray-50 text-gray-800">
+  <header class="bg-white shadow-sm sticky-top">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold">LC</div>
+        <div>
+          <h1 id="brand" class="text-xl font-semibold text-blue-600">Lonavala Car Rentals</h1>
+          <p id="brand-sub" class="text-xs text-gray-500">Daily & Tourist Car Rentals — Lonavala</p>
+        </div>
+      </div>
+
+      <nav class="flex gap-3 items-center">
+        <button class="nav-btn px-3 py-2 rounded-md text-sm bg-blue-600 text-white" data-target="home">Home</button>
+        <button class="nav-btn px-3 py-2 rounded-md text-sm text-gray-600 hover:bg-blue-50" data-target="about">About</button>
+        <button class="nav-btn px-3 py-2 rounded-md text-sm text-gray-600 hover:bg-blue-50" data-target="services">Services</button>
+        <button class="nav-btn px-3 py-2 rounded-md text-sm text-gray-600 hover:bg-blue-50" data-target="booking">Booking</button>
+        <button class="nav-btn px-3 py-2 rounded-md text-sm text-gray-600 hover:bg-blue-50" data-target="reviews">Reviews</button>
+        <button class="nav-btn px-3 py-2 rounded-md text-sm text-gray-600 hover:bg-blue-50" data-target="contact">Contact</button>
+
+        <div class="border-l pl-3 ml-3 flex items-center gap-2">
+          <button id="lang-en" class="text-sm font-semibold">EN</button>
+          <button id="lang-hi" class="text-sm text-gray-500">HI</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-6" id="main">
+    <!-- Home -->
+    <section id="home-section">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div>
+          <h2 id="home-title" class="text-3xl md:text-4xl font-extrabold text-blue-600">Reliable daily car rentals in Lonavala</h2>
+          <p id="home-desc" class="mt-4 text-gray-700">Daily rentals, tourist trips, pickup & drop, and corporate contracts. Clean cars, friendly drivers, transparent pricing.</p>
+
+          <div class="mt-6 flex gap-3">
+            <button onclick="showSection('booking')" class="px-5 py-3 rounded-md bg-blue-600 text-white font-medium">Book Now</button>
+            <button onclick="showSection('services')" class="px-5 py-3 rounded-md border text-blue-600">Our Services</button>
+          </div>
+
+          <div class="mt-8 bg-white p-4 rounded-lg shadow-sm">
+            <h3 class="font-semibold">Why choose us?</h3>
+            <ul class="mt-2 text-sm text-gray-600 space-y-1">
+              <li>• Flexible daily packages</li>
+              <li>• Driver available</li>
+              <li>• Pickup from station, hotels</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-lg bg-gradient-to-br from-white to-blue-50">
+          <div class="w-full h-56 flex items-center justify-center">
+            <svg viewBox="0 0 640 512" class="w-3/4 h-40 opacity-90">
+              <path fill="#2563EB" d="M544 192h-16L451.2 56.7C444.3 43 430.3 34 415 34H225c-15.3 0-29.3 9-36.2 22.7L128 192H112C50.1 192 0 242.1 0 304v80c0 8.8 7.2 16 16 16h16c8.8 0 16-7.2 16-16v-8h480v8c0 8.8 7.2 16 16 16h16c8.8 0 16-7.2 16-16v-80c0-61.9-50.1-112-112-112z" />
+            </svg>
+          </div>
+
+          <div class="mt-4 text-sm text-gray-600">
+            <strong>Popular routes:</strong>
+            <div class="mt-2">Lonavala Station → Tiger Point → Bhushi Dam</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about-section" class="hidden mt-6 bg-white p-6 rounded-lg shadow-sm">
+      <h2 class="text-2xl font-semibold text-blue-600">About Lonavala Car Rentals</h2>
+      <p class="mt-3 text-gray-700">Local family-run car rental serving Lonavala and nearby areas. We focus on safety, punctuality and friendly service.</p>
+      <ul class="mt-4 list-disc pl-5 text-gray-600 space-y-2">
+        <li>Insured cars & verified drivers</li>
+        <li>Competitive daily rates</li>
+        <li>Flexible pickup & drop locations</li>
+      </ul>
+    </section>
+
+    <!-- Services -->
+    <section id="services-section" class="hidden mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white p-4 rounded-lg shadow-sm">
+        <h3 class="font-semibold text-blue-600">Daily Rental</h3>
+        <p class="mt-2 text-sm text-gray-600">Regular daily contracts for locals or visitors staying in Lonavala.</p>
+        <div class="mt-3"><button onclick="showSection('booking')" class="text-sm px-3 py-2 rounded-md border text-blue-600">Book this</button></div>
+      </div>
+      <div class="bg-white p-4 rounded-lg shadow-sm">
+        <h3 class="font-semibold text-blue-600">Sightseeing Tours</h3>
+        <p class="mt-2 text-sm text-gray-600">Customized half-day or full-day tours to popular spots.</p>
+        <div class="mt-3"><button onclick="showSection('booking')" class="text-sm px-3 py-2 rounded-md border text-blue-600">Book this</button></div>
+      </div>
+      <div class="bg-white p-4 rounded-lg shadow-sm">
+        <h3 class="font-semibold text-blue-600">Airport/Station Pickup</h3>
+        <p class="mt-2 text-sm text-gray-600">Pickup from nearest stations or airports on request.</p>
+        <div class="mt-3"><button onclick="showSection('booking')" class="text-sm px-3 py-2 rounded-md border text-blue-600">Book this</button></div>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section id="booking-section" class="hidden mt-6 bg-white p-6 rounded-lg shadow-sm max-w-3xl">
+      <h2 class="text-2xl font-semibold text-blue-600">Booking Form</h2>
+      <p class="text-sm text-gray-600 mt-2">Fill your details and we will confirm availability.</p>
+
+      <form id="booking-form" class="mt-4 space-y-3">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <input id="name" placeholder="Full name" class="p-3 border rounded-md" />
+          <input id="phone" placeholder="Phone number" class="p-3 border rounded-md" />
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <input id="email" placeholder="Email ID" class="p-3 border rounded-md" />
+          <input id="pickupDate" type="date" class="p-3 border rounded-md" />
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <select id="pickupLocation" class="p-3 border rounded-md">
+            <option>Lonavala Station</option>
+            <option>Hotel/Resort</option>
+            <option>Pune</option>
+            <option>Mumbai</option>
+          </select>
+
+          <select id="carType" class="p-3 border rounded-md">
+            <option>Sedan</option>
+            <option>SUV</option>
+            <option>Hatchback</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <label class="flex items-center gap-2">
+            <input id="withDriver" type="checkbox" checked />
+            <span class="text-sm">With driver</span>
+          </label>
+          <input id="dropLocation" placeholder="Drop location" class="p-3 border rounded-md flex-1" />
+        </div>
+
+        <textarea id="notes" placeholder="Additional notes / requests" class="p-3 border rounded-md w-full"></textarea>
+
+        <div id="msg" class="hidden p-3 rounded-md"></div>
+
+        <div class="flex gap-3">
+          <button type="submit" class="px-5 py-3 rounded-md bg-blue-600 text-white">Submit Booking</button>
+          <button type="button" id="reset-btn" class="px-4 py-3 rounded-md border">Reset</button>
+        </div>
+      </form>
+
+      <div id="recent" class="mt-6 hidden">
+        <h3 class="font-semibold text-gray-700">Recent demo bookings (local preview only)</h3>
+        <ul id="bookings-list" class="mt-2 space-y-2"></ul>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews-section" class="hidden mt-6 bg-white p-6 rounded-lg shadow-sm">
+      <h2 class="text-2xl font-semibold text-blue-600">Reviews</h2>
+      <div class="mt-4 space-y-3">
+        <div class="p-3 bg-gray-50 rounded-md"><strong>Priya</strong><p class="text-sm text-gray-600 mt-1">Great service and clean car!</p></div>
+        <div class="p-3 bg-gray-50 rounded-md"><strong>Rohit</strong><p class="text-sm text-gray-600 mt-1">Driver was punctual and helpful.</p></div>
+      </div>
+      <div class="mt-4"><p class="text-sm text-gray-600">Want to add a review? Send us a message in Contact.</p></div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact-section" class="hidden mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+      <div class="bg-white p-6 rounded-lg shadow-sm">
+        <h2 class="text-2xl font-semibold text-blue-600">Contact Us</h2>
+        <p class="mt-2 text-sm text-gray-600">Phone / WhatsApp: +91 8329641876</p>
+        <p class="mt-1 text-sm text-gray-600">Email: info@lonavalacarrentals.com</p>
+        <div class="mt-4"><h4 class="font-semibold">Operating Hours</h4><p class="text-sm text-gray-600">Daily 6:00 AM — 10:00 PM</p></div>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow-sm">
+        <h3 class="font-semibold">Send a message</h3>
+        <form id="contact-form" class="mt-3 space-y-2">
+          <input id="cname" placeholder="Your name" class="p-3 border rounded-md w-full" />
+          <input id="ccontact" placeholder="Phone or Email" class="p-3 border rounded-md w-full" />
+          <textarea id="cmessage" placeholder="Message" class="p-3 border rounded-md w-full"></textarea>
+          <div class="flex gap-3 mt-2">
+            <button class="px-4 py-2 rounded-md bg-blue-600 text-white">Send</button>
+            <button type="button" onclick="clearContactMsg()" class="px-4 py-2 rounded-md border">Clear</button>
+          </div>
+        </form>
+        <div id="contact-msg" class="mt-3 hidden p-3 rounded-md bg-green-50 text-green-700"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-12 py-6 bg-white border-t">
+    <div class="max-w-6xl mx-auto px-4 text-center text-sm text-gray-600">© <span id="year"></span> Lonavala Car Rentals — Made with care for local travellers</div>
+  </footer>
+
+<script>
+  // basic routing
+  const sections = {
+    home: document.getElementById('home-section'),
+    about: document.getElementById('about-section'),
+    services: document.getElementById('services-section'),
+    booking: document.getElementById('booking-section'),
+    reviews: document.getElementById('reviews-section'),
+    contact: document.getElementById('contact-section')
+  }
+  function showSection(name){
+    Object.values(sections).forEach(s => s.classList.add('hidden'))
+    sections[name].classList.remove('hidden')
+    // update active nav
+    document.querySelectorAll('.nav-btn').forEach(b=> b.classList.remove('bg-blue-600','text-white'))
+    document.querySelectorAll('.nav-btn').forEach(b=> { if(b.dataset.target===name) { b.classList.add('bg-blue-600','text-white') } })
+    window.scrollTo({top:0, behavior:'smooth'})
+  }
+  // nav buttons
+  document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', ()=> showSection(b.dataset.target)))
+
+  // language toggle (simple)
+  const en = {
+    homeTitle: 'Reliable daily car rentals in Lonavala',
+    homeDesc: 'Daily rentals, tourist trips, pickup & drop, and corporate contracts. Clean cars, friendly drivers, transparent pricing.',
+    why: 'Why choose us?',
+    bookNow: 'Book Now',
+    ourServices: 'Our Services',
+    bookingForm: 'Booking Form',
+    fillDetails: 'Fill your details and we will confirm availability.',
+    submitBooking: 'Submit Booking',
+    reset: 'Reset',
+    reviewsTitle: 'Reviews',
+    contactTitle: 'Contact Us'
+  }
+  const hi = {
+    homeTitle: 'Lonavala mein vishwasniya daily car rental',
+    homeDesc: 'Daily rentals, tourist trips, pickup & drop, aur corporate contracts. Saaf gaadiyan, vinamra driver, spasht daam.',
+    why: 'Humein kyon chune?',
+    bookNow: 'Abhi Book karein',
+    ourServices: 'Hamari Sevaen',
+    bookingForm: 'Booking Form',
+    fillDetails: 'Apni jankari bharein, hum availability confirm karenge.',
+    submitBooking: 'Booking bhejein',
+    reset: 'Reset',
+    reviewsTitle: 'रिव्यू',
+    contactTitle: 'Sampark karein'
+  }
+  document.getElementById('lang-en').addEventListener('click', ()=> setLang('en'))
+  document.getElementById('lang-hi').addEventListener('click', ()=> setLang('hi'))
+  function setLang(l){
+    if(l==='en'){
+      document.getElementById('home-title').textContent = en.homeTitle
+      document.getElementById('home-desc').textContent = en.homeDesc
+      document.getElementById('brand-sub').textContent = 'Daily & Tourist Car Rentals — Lonavala'
+      document.querySelectorAll('#booking-form button[type="submit"]').forEach(b=> b.textContent = en.submitBooking)
+      document.getElementById('lang-en').classList.add('font-semibold'); document.getElementById('lang-hi').classList.remove('font-semibold')
+    } else {
+      document.getElementById('home-title').textContent = hi.homeTitle
+      document.getElementById('home-desc').textContent = hi.homeDesc
+      document.getElementById('brand-sub').textContent = 'Daily 6:00 AM — 10:00 PM'
+      document.querySelectorAll('#booking-form button[type="submit"]').forEach(b=> b.textContent = hi.submitBooking)
+      document.getElementById('lang-hi').classList.add('font-semibold'); document.getElementById('lang-en').classList.remove('font-semibold')
+    }
+  }
+  setLang('en')
+
+  // booking form
+  const form = document.getElementById('booking-form')
+  const msg = document.getElementById('msg')
+  const recent = document.getElementById('recent')
+  const list = document.getElementById('bookings-list')
+  function loadBookings(){
+    const data = JSON.parse(localStorage.getItem('demoBookings') || '[]')
+    list.innerHTML = ''
+    if(data.length>0){
+      recent.classList.remove('hidden')
+      data.forEach(b => {
+        const li = document.createElement('li')
+        li.className = 'p-3 bg-gray-50 rounded-md border'
+        li.textContent = `${b.name} — ${b.phone} — ${b.carType} — ${b.pickupDate}`
+        list.appendChild(li)
+      })
+    } else {
+      recent.classList.add('hidden')
+    }
+  }
+  loadBookings()
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault()
+    const name = document.getElementById('name').value.trim()
+    const phone = document.getElementById('phone').value.trim()
+    const email = document.getElementById('email').value.trim()
+    const pickupDate = document.getElementById('pickupDate').value
+    if(!name || !phone || !email || !pickupDate){
+      msg.className = 'p-3 rounded-md bg-red-100 text-red-700'
+      msg.textContent = 'Please fill required fields'
+      msg.classList.remove('hidden')
+      return
+    }
+    const booking = {
+      id: Date.now(), name, phone, email, pickupDate,
+      pickupLocation: document.getElementById('pickupLocation').value,
+      carType: document.getElementById('carType').value,
+      withDriver: document.getElementById('withDriver').checked,
+      dropLocation: document.getElementById('dropLocation').value,
+      notes: document.getElementById('notes').value
+    }
+    const arr = JSON.parse(localStorage.getItem('demoBookings')||'[]')
+    arr.unshift(booking)
+    localStorage.setItem('demoBookings', JSON.stringify(arr))
+    msg.className = 'p-3 rounded-md bg-green-100 text-green-700'
+    msg.textContent = 'Booking received! We will contact you shortly.'
+    msg.classList.remove('hidden')
+    form.reset()
+    loadBookings()
+  })
+  document.getElementById('reset-btn').addEventListener('click', ()=>{ form.reset(); msg.classList.add('hidden') })
+
+  // contact form (demo)
+  document.getElementById('contact-form').addEventListener('submit', function(e){ e.preventDefault();
+    document.getElementById('contact-msg').textContent = 'Message sent. We will reply soon.'
+    document.getElementById('contact-msg').classList.remove('hidden')
+    setTimeout(()=> document.getElementById('contact-msg').classList.add('hidden'), 4000)
+    this.reset()
+  })
+  function clearContactMsg(){ document.getElementById('contact-msg').classList.add('hidden') }
+
+  // initial state
+  showSection('home')
+  document.getElementById('year').textContent = new Date().getFullYear()
+</script>
+</body>
+</html>
